@@ -1,0 +1,14 @@
+{
+  "name": "aminerhanemi-ai-skills",
+  "description": "Reusable, language-agnostic Claude skills for software engineering teams",
+  "owner": {
+    "name": "aminerhanemi"
+  },
+  "plugins": [
+    {
+      "name": "software-architecture",
+      "source": "./plugins/software-architecture",
+      "description": "Skills for making, recording and reviewing software architecture decisions"
+    }
+  ]
+}

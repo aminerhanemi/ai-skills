@@ -1,0 +1,138 @@
+# ai-skills
+
+Reusable, language-agnostic [Claude](https://claude.ai) skills for software engineering teams. They help Claude make, record and review architecture decisions, both while **generating code** and while **reviewing existing code**.
+
+The repository is a Claude Code **plugin marketplace**. Each plugin under `plugins/` is a group of related skills.
+
+## Plugins and skills
+
+### `software-architecture`
+
+| Skill | What it does | Status |
+|---|---|---|
+| [`architecture-characteristics`](plugins/software-architecture/skills/architecture-characteristics/SKILL.md) | Turns requirements into a short, measurable list of architecture characteristics ("-ilities"), picks the top 3, scopes them per deployable unit, and defines fitness functions. Also reviews whether a codebase supports the characteristics it needs. | ✅ v0.1 |
+| `architecture-style-selection` | Chooses an architecture style (layered, modular monolith, microkernel, service-based, event-driven, space-based, microservices…) from the characteristics. | 🔜 planned |
+| `component-design` | Splits a system into components (domain vs technical partitioning). | 🔜 planned |
+| `modularity-review` | Reviews code for cohesion, coupling, connascence and dependency cycles. | 🔜 planned |
+| `architecture-decision-records` | Writes and maintains ADRs. | 🔜 planned |
+| `architecture-risk-assessment` | Risk matrix and risk storming. | 🔜 planned |
+| `architecture-diagrams` | C4 diagrams as code. | 🔜 planned |
+
+## How the skills work together
+
+The skills share files in each project's repository, so the output of one becomes the input of the next:
+
+```
+docs/architecture/
+  characteristics.md      ← written by architecture-characteristics
+  decisions/              ← ADRs (architecture-decision-records)
+```
+
+When Claude writes or changes code in a repo that has `docs/architecture/characteristics.md`, the `architecture-characteristics` skill makes it read that file first. Claude then respects the team's top characteristics and doesn't add structure (queues, caches, service splits) nobody asked for.
+
+## Install
+
+### Option 1: Claude Code plugin (recommended for teams)
+
+In a terminal:
+
+```bash
+claude plugin marketplace add aminerhanemi/ai-skills
+claude plugin install software-architecture@aminerhanemi-ai-skills
+```
+
+Or inside a Claude Code session:
+
+```
+/plugin marketplace add aminerhanemi/ai-skills
+/plugin install software-architecture@aminerhanemi-ai-skills
+```
+
+Check it loaded:
+
+```bash
+claude plugin list
+claude plugin details software-architecture
+```
+
+If you have no GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` in your environment first, so Claude Code clones over HTTPS.
+
+Get updates later (each release bumps the plugin `version`):
+
+```bash
+claude plugin update software-architecture@aminerhanemi-ai-skills
+```
+
+or, inside a session, `/plugin marketplace update aminerhanemi-ai-skills`. You can also turn on auto-update for the marketplace under **Marketplaces** in `/plugin`.
+
+**Share it with everyone working on a project.** Run this once in the project's folder and commit the `.claude/settings.json` it writes:
+
+```bash
+claude plugin marketplace add aminerhanemi/ai-skills --scope project
+```
+
+Teammates who trust the folder then get the marketplace registered automatically and can install the plugin from it.
+
+### Option 2: Copy a single skill into Claude Code
+
+Without the plugin system, copy a skill folder into one of these:
+
+- `~/.claude/skills/` (just you, in every project)
+- `<project>/.claude/skills/` (everyone working on that project; commit it)
+
+```bash
+git clone https://github.com/aminerhanemi/ai-skills.git
+cp -r ai-skills/plugins/software-architecture/skills/architecture-characteristics ~/.claude/skills/
+```
+
+### Option 3: Claude app (web, desktop)
+
+1. Zip the skill folder, so that the zip holds the `architecture-characteristics/` folder with `SKILL.md` inside:
+   ```bash
+   cd ai-skills/plugins/software-architecture/skills
+   zip -r architecture-characteristics.zip architecture-characteristics
+   ```
+2. In Claude, open the skills settings and upload the zip. Skills must be enabled for your account or organization.
+
+## Using the skills
+
+Skills load automatically when your request matches their description; you don't need to name them. In Claude Code, plugin skills can also be called directly, for example `/software-architecture:architecture-characteristics`.
+
+Example prompts:
+
+- *"Here are the requirements for our new booking system. Identify the architecture characteristics and write `docs/architecture/characteristics.md`."*
+- *"Review this repository: does the architecture support the characteristics in `docs/architecture/characteristics.md`? List the gaps by risk."*
+- *"Propose fitness functions for our top 3 characteristics, using the tools that fit this stack."*
+- *"Add an order export feature."* (in a repo with a characteristics file, Claude checks it before choosing a design)
+
+## Repository layout
+
+```
+.claude-plugin/marketplace.json           marketplace catalog
+plugins/
+  software-architecture/
+    .claude-plugin/plugin.json            plugin manifest
+    skills/
+      architecture-characteristics/
+        SKILL.md                          instructions Claude follows
+        references/                       loaded only when needed
+        templates/                        output templates
+```
+
+## Contributing
+
+1. Add or change a skill under `plugins/<plugin>/skills/<skill-name>/`. Keep `SKILL.md` procedural and short; move detail to `references/`.
+2. Keep skills language-agnostic. Give examples in more than one language where code is shown.
+3. Bump `version` in the plugin's `plugin.json` so installed copies pick up the change.
+4. If you have Claude Code, validate before pushing:
+   ```bash
+   claude plugin validate .
+   ```
+
+## Credits
+
+The architecture skills are inspired by the ideas in *Fundamentals of Software Architecture: An Engineering Approach* by Mark Richards and Neal Ford (O'Reilly, 2020). The skills are written independently in our own words and contain no text from the book; read the book for the full reasoning and examples. This project is not affiliated with the authors or the publisher.
+
+## License
+
+[MIT](LICENSE)
