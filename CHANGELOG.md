@@ -1,5 +1,15 @@
 # Changelog
 
+## software-architecture 0.3.0 (2026-12-18)
+
+New skill `component-design` (from chapter 8):
+
+- Choose domain or technical top-level partitioning, with trade-offs and Conway's law.
+- Discover components with actor/actions, workflow or event storming; avoid the entity trap.
+- Assign requirements, check responsibilities, split by differing architecture characteristics, size components, and decide between one deployable and several.
+- Review mode for existing folder structures and guidance while generating code.
+- Component map template.
+
 ## software-architecture 0.2.0 (2026-12-18)
 
 New skill `modularity-review` (from chapters 3, 6 and 22):

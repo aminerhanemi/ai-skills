@@ -12,7 +12,7 @@ The repository is a Claude Code **plugin marketplace**. Each plugin under `plugi
 |---|---|---|
 | [`architecture-characteristics`](plugins/software-architecture/skills/architecture-characteristics/SKILL.md) | Turns requirements into a short, measurable list of architecture characteristics ("-ilities"), picks the top 3, scopes them per deployable unit, and defines fitness functions. Also reviews whether a codebase supports the characteristics it needs. | ✅ v0.1.1 |
 | `architecture-style-selection` | Chooses an architecture style (layered, modular monolith, microkernel, service-based, event-driven, space-based, microservices…) from the characteristics. | 🔜 planned |
-| `component-design` | Splits a system into components (domain vs technical partitioning). | 🔜 planned |
+| [`component-design`](plugins/software-architecture/skills/component-design/SKILL.md) | Identifies top-level components: domain vs technical partitioning, discovery with actor/actions, workflow or event storming, granularity, the entity trap, and when one deployable is enough. | ✅ v0.3.0 |
 | [`modularity-review`](plugins/software-architecture/skills/modularity-review/SKILL.md) | Reviews how code is split into modules: cohesion, coupling metrics, connascence, cycles and complexity. Includes a language-agnostic dependency-graph script (JS/TS, Python, Java/Kotlin, C#, Go) that can run in CI. | ✅ v0.2.0 |
 | `architecture-decision-records` | Writes and maintains ADRs. | 🔜 planned |
 | `architecture-risk-assessment` | Risk matrix and risk storming. | 🔜 planned |
