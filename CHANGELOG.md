@@ -1,5 +1,14 @@
 # Changelog
 
+## software-architecture 0.7.0 (2026-12-18)
+
+New skill `architecture-diagrams` (from chapter 21):
+
+- Views and when to use them: C4 context, containers, components, workflow/sequence, deployment, quanta, risk overlay.
+- Conventions: titles, labels on every element and line, solid = synchronous / dashed = asynchronous, consistent shapes, meaningful color with a key.
+- Notation choice (Mermaid by default, C4-PlantUML, Structurizr DSL) with tested, rendering examples and a legend block.
+- Deriving diagrams from code, review checklist, and presenting architecture (presentations vs infodecks, incremental builds).
+
 ## software-architecture 0.6.0 (2026-12-18)
 
 New skill `architecture-risk-assessment` (from chapter 20):
