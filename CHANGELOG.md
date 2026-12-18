@@ -1,5 +1,14 @@
 # Changelog
 
+## software-architecture 0.2.0 (2026-12-18)
+
+New skill `modularity-review` (from chapters 3, 6 and 22):
+
+- Modes: codebase review, pull request review, guidance while coding, governance.
+- `scripts/module_graph.py`: dependency graph and Ca/Ce/I/A/D per module, cycles with the import that causes each edge, `--forbid` layer rules and `--fail-on-cycles` for CI. JS/TS, Python, Java/Kotlin, C#, Go; standard library only.
+- References: cohesion kinds and metrics, connascence forms with refactorings, checklists (code completion, testing, release).
+- Report template.
+
 ## software-architecture 0.1.1 (2026-12-18)
 
 `architecture-characteristics`, after a first test on a real mobile app (Expo / React Native, offline, real-time audio):
