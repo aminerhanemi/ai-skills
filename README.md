@@ -8,27 +8,51 @@ The repository is a Claude Code **plugin marketplace**. Each plugin under `plugi
 
 ### `software-architecture`
 
-| Skill | What it does | Status |
+| Skill | What it does | Added |
 |---|---|---|
-| [`architecture-characteristics`](plugins/software-architecture/skills/architecture-characteristics/SKILL.md) | Turns requirements into a short, measurable list of architecture characteristics ("-ilities"), picks the top 3, scopes them per deployable unit, and defines fitness functions. Also reviews whether a codebase supports the characteristics it needs. | ✅ v0.1.1 |
-| [`architecture-style-selection`](plugins/software-architecture/skills/architecture-style-selection/SKILL.md) | Chooses, justifies and reviews an architecture style (layered, modular monolith, pipeline, microkernel, service-based, event-driven, space-based, SOA, microservices, hybrids): monolith vs distributed, data placement, sync vs async. One reference file per style, a ratings matrix and a ranking script. | ✅ v0.4.0 |
-| [`component-design`](plugins/software-architecture/skills/component-design/SKILL.md) | Identifies top-level components: domain vs technical partitioning, discovery with actor/actions, workflow or event storming, granularity, the entity trap, and when one deployable is enough. | ✅ v0.3.0 |
-| [`modularity-review`](plugins/software-architecture/skills/modularity-review/SKILL.md) | Reviews how code is split into modules: cohesion, coupling metrics, connascence, cycles and complexity. Includes a language-agnostic dependency-graph script (JS/TS, Python, Java/Kotlin, C#, Go) that can run in CI. | ✅ v0.2.0 |
-| [`architecture-decision-records`](plugins/software-architecture/skills/architecture-decision-records/SKILL.md) | Writes, supersedes, reviews and finds ADRs: what is architecturally significant, the three decision anti-patterns, a template with compliance, approval rules, and a script to create, supersede, index and lint ADRs. | ✅ v0.5.0 |
-| [`architecture-risk-assessment`](plugins/software-architecture/skills/architecture-risk-assessment/SKILL.md) | Rates and tracks architecture risk with an impact × likelihood matrix, risk assessments by area and criterion with trend, and collaborative risk storming. Includes a script for assessments and for consolidating participants' ratings. | ✅ v0.6.0 |
-| [`architecture-diagrams`](plugins/software-architecture/skills/architecture-diagrams/SKILL.md) | Draws and reviews architecture diagrams as code (Mermaid, C4-PlantUML, Structurizr): C4 context, container and component views, workflows, deployment and quanta, with clear conventions, plus guidance on presenting architecture. | ✅ v0.7.0 |
+| [`architecture-characteristics`](plugins/software-architecture/skills/architecture-characteristics/SKILL.md) | Turns requirements into a short, measurable list of architecture characteristics ("-ilities"), picks the top 3, scopes them per deployable unit, and defines fitness functions. Also reviews whether a codebase supports the characteristics it needs. | since v0.1.0 |
+| [`component-design`](plugins/software-architecture/skills/component-design/SKILL.md) | Identifies top-level components: domain vs technical partitioning, discovery with actor/actions, workflow or event storming, granularity, the entity trap, and when one deployable is enough. | since v0.3.0 |
+| [`architecture-style-selection`](plugins/software-architecture/skills/architecture-style-selection/SKILL.md) | Chooses, justifies and reviews an architecture style (layered, modular monolith, pipeline, microkernel, service-based, event-driven, space-based, SOA, microservices, hybrids): monolith vs distributed, data placement, sync vs async. One reference file per style, a ratings matrix and a ranking script. | since v0.4.0 |
+| [`architecture-decision-records`](plugins/software-architecture/skills/architecture-decision-records/SKILL.md) | Writes, supersedes, reviews and finds ADRs: what is architecturally significant, the three decision anti-patterns, a template with compliance, approval rules, and a script to create, supersede, index and lint ADRs. | since v0.5.0 |
+| [`modularity-review`](plugins/software-architecture/skills/modularity-review/SKILL.md) | Reviews how code is split into modules: cohesion, coupling metrics, connascence, cycles and complexity. Includes a language-agnostic dependency-graph script (JS/TS, Python, Java/Kotlin, C#, Go) that can run in CI. | since v0.2.0 |
+| [`architecture-risk-assessment`](plugins/software-architecture/skills/architecture-risk-assessment/SKILL.md) | Rates and tracks architecture risk with an impact × likelihood matrix, risk assessments by area and criterion with trend, and collaborative risk storming. Includes a script for assessments and for consolidating participants' ratings. | since v0.6.0 |
+| [`architecture-diagrams`](plugins/software-architecture/skills/architecture-diagrams/SKILL.md) | Draws and reviews architecture diagrams as code (Mermaid, C4-PlantUML, Structurizr): C4 context, container and component views, workflows, deployment and quanta, with clear conventions, plus guidance on presenting architecture. | since v0.7.0 |
 
 ## How the skills work together
 
-The skills share files in each project's repository, so the output of one becomes the input of the next:
+Each skill can be used alone, but they follow the order in which architecture decisions are usually made, and they share files in each project's repository so the output of one becomes the input of the next:
+
+```
+requirements ─► architecture-characteristics ─► component-design ─► architecture-style-selection
+                     │                                │                       │
+                     ▼                                ▼                       ▼
+docs/architecture/characteristics.md   docs/architecture/components.md   ADR + style rules
+                                                                              │
+             architecture-decision-records  ◄────────── every significant decision
+             architecture-diagrams          ◄────────── views of the result
+             architecture-risk-assessment   ◄────────── before committing, and periodically
+             modularity-review              ◄────────── keeps the code matching the design
+```
 
 ```
 docs/architecture/
-  characteristics.md      ← written by architecture-characteristics
-  decisions/              ← ADRs (architecture-decision-records)
+  characteristics.md      ← architecture-characteristics
+  components.md           ← component-design
+  decisions/              ← architecture-decision-records (style choice, mitigations, standards)
+  diagrams/               ← architecture-diagrams
+  risks.csv               ← architecture-risk-assessment
 ```
 
-When Claude writes or changes code in a repo that has `docs/architecture/characteristics.md`, the `architecture-characteristics` skill makes it read that file first. Claude then respects the team's top characteristics and doesn't add structure (queues, caches, service splits) nobody asked for.
+When Claude writes or changes code in a repo that has these files, the skills make it read them first: it respects the top characteristics, the style's rules and the accepted ADRs, and doesn't add structure (queues, caches, service splits) nobody asked for. Review modes are read-only unless you ask for changes.
+
+Four skills include small, dependency-free Python scripts you can also run yourself or in CI:
+
+| Script | Does |
+|---|---|
+| `modularity-review/scripts/module_graph.py` | Module dependency graph, coupling metrics, cycles, forbidden-edge rules (JS/TS, Python, Java/Kotlin, C#, Go) |
+| `architecture-style-selection/scripts/rank_styles.py` | Ranks architecture styles against your top characteristics |
+| `architecture-decision-records/scripts/adr.py` | Create, supersede, index and lint ADRs |
+| `architecture-risk-assessment/scripts/risk.py` | Risk assessment grid with trends, and risk storming consolidation |
 
 ## Install
 
