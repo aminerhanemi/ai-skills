@@ -1,5 +1,16 @@
 # Changelog
 
+## software-architecture 0.4.0 (2026-12-18)
+
+New skill `architecture-style-selection` (from chapters 9–18):
+
+- Procedure: monolith or distributed (from architecture quanta), shortlist with ratings, domain/architecture fit, data placement, sync by default and async when needed, hybrids, ADR and fitness functions.
+- One reference file per style (layered, modular monolith, pipeline, microkernel, service-based, event-driven, space-based, service-oriented, microservices) with fit, avoid-when, review checks and fitness functions.
+- Ratings matrix with characteristic mapping, and the costs of going distributed (eight fallacies, logging, transactions, contracts).
+- `scripts/rank_styles.py`: ranks styles against your top characteristics and flags 1-star ratings.
+- Review mode (does the code follow its style?) and guidance while generating code.
+- Style decision template.
+
 ## software-architecture 0.3.0 (2026-12-18)
 
 New skill `component-design` (from chapter 8):
