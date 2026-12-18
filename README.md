@@ -14,7 +14,7 @@ The repository is a Claude Code **plugin marketplace**. Each plugin under `plugi
 | [`architecture-style-selection`](plugins/software-architecture/skills/architecture-style-selection/SKILL.md) | Chooses, justifies and reviews an architecture style (layered, modular monolith, pipeline, microkernel, service-based, event-driven, space-based, SOA, microservices, hybrids): monolith vs distributed, data placement, sync vs async. One reference file per style, a ratings matrix and a ranking script. | ✅ v0.4.0 |
 | [`component-design`](plugins/software-architecture/skills/component-design/SKILL.md) | Identifies top-level components: domain vs technical partitioning, discovery with actor/actions, workflow or event storming, granularity, the entity trap, and when one deployable is enough. | ✅ v0.3.0 |
 | [`modularity-review`](plugins/software-architecture/skills/modularity-review/SKILL.md) | Reviews how code is split into modules: cohesion, coupling metrics, connascence, cycles and complexity. Includes a language-agnostic dependency-graph script (JS/TS, Python, Java/Kotlin, C#, Go) that can run in CI. | ✅ v0.2.0 |
-| `architecture-decision-records` | Writes and maintains ADRs. | 🔜 planned |
+| [`architecture-decision-records`](plugins/software-architecture/skills/architecture-decision-records/SKILL.md) | Writes, supersedes, reviews and finds ADRs: what is architecturally significant, the three decision anti-patterns, a template with compliance, approval rules, and a script to create, supersede, index and lint ADRs. | ✅ v0.5.0 |
 | `architecture-risk-assessment` | Risk matrix and risk storming. | 🔜 planned |
 | `architecture-diagrams` | C4 diagrams as code. | 🔜 planned |
 

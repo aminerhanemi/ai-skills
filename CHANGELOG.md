@@ -1,5 +1,16 @@
 # Changelog
 
+## software-architecture 0.5.0 (2026-12-18)
+
+New skill `architecture-decision-records` (from chapter 19):
+
+- When a decision is architecturally significant (structure, characteristics, dependencies, interfaces, construction techniques).
+- The three traps: covering your assets, groundhog day, email-driven architecture.
+- ADR template: title, status, context, decision ("We will"), consequences, compliance, notes.
+- Status flow (proposed, accepted, superseded, request for comments with deadline) and self-approval criteria.
+- Modes: record a decision, document an existing architecture, review ADRs, respect ADRs while coding, communicate a decision.
+- `scripts/adr.py`: new, supersede (links both ways), status, list, index, lint (CI-friendly).
+
 ## software-architecture 0.4.0 (2026-12-18)
 
 New skill `architecture-style-selection` (from chapters 9–18):
