@@ -1,5 +1,16 @@
 # Changelog
 
+## software-architecture 0.6.0 (2026-12-18)
+
+New skill `architecture-risk-assessment` (from chapter 20):
+
+- Risk matrix (impact × likelihood, 1–9; impact first; unknown technology = 9).
+- Risk assessments by area and criterion, with totals, filtering and unambiguous trend (`4 → 6`), labelled for print and color blindness.
+- Risk storming: individual identification, consensus (disagreements and single-rater risks first), mitigation with cost options; facilitation guide and mitigation patterns.
+- Modes: first-pass analysis alone, session preparation, tracking over time, story delivery risk.
+- `scripts/risk.py`: `assess` (grid, totals, trend vs a previous CSV) and `storm` (consolidation agenda).
+- Assessment template.
+
 ## software-architecture 0.5.0 (2026-12-18)
 
 New skill `architecture-decision-records` (from chapter 19):
