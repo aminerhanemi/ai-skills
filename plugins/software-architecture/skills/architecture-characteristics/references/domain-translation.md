@@ -37,3 +37,9 @@ Stakeholders talk about outcomes; architects talk about "-ilities". Use these ta
 | "Integrate with partners", APIs for others | Interoperability, contract versioning |
 | Mobile, poor networks | Performance budgets (payload size, first render) |
 | Small team, first version, uncertain product | Simplicity, feasibility, deployability; consider a sacrificial architecture |
+| "Smooth", "60 fps", "no lag", "feels instant" | Responsiveness; check which thread does the drawing |
+| "Works offline", "no account needed" | Offline capability; privacy is then often a design concern, not structure |
+| "Nothing is lost", "autosave", "survives a crash" | On-device data durability, recoverability |
+| "In sync", "lines up", "on the beat", "real-time" (media, games, control) | Timing accuracy; ask for the tolerance in ms |
+| "Older phones", "low-end devices", "long recordings", "large files" | Resource efficiency (memory budget), responsiveness |
+| "iOS and Android", "one codebase", "Windows and Mac" | Platform portability |

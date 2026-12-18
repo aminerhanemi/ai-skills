@@ -10,7 +10,7 @@ The repository is a Claude Code **plugin marketplace**. Each plugin under `plugi
 
 | Skill | What it does | Status |
 |---|---|---|
-| [`architecture-characteristics`](plugins/software-architecture/skills/architecture-characteristics/SKILL.md) | Turns requirements into a short, measurable list of architecture characteristics ("-ilities"), picks the top 3, scopes them per deployable unit, and defines fitness functions. Also reviews whether a codebase supports the characteristics it needs. | ✅ v0.1 |
+| [`architecture-characteristics`](plugins/software-architecture/skills/architecture-characteristics/SKILL.md) | Turns requirements into a short, measurable list of architecture characteristics ("-ilities"), picks the top 3, scopes them per deployable unit, and defines fitness functions. Also reviews whether a codebase supports the characteristics it needs. | ✅ v0.1.1 |
 | `architecture-style-selection` | Chooses an architecture style (layered, modular monolith, microkernel, service-based, event-driven, space-based, microservices…) from the characteristics. | 🔜 planned |
 | `component-design` | Splits a system into components (domain vs technical partitioning). | 🔜 planned |
 | `modularity-review` | Reviews code for cohesion, coupling, connascence and dependency cycles. | 🔜 planned |
@@ -104,6 +104,10 @@ Example prompts:
 - *"Review this repository: does the architecture support the characteristics in `docs/architecture/characteristics.md`? List the gaps by risk."*
 - *"Propose fitness functions for our top 3 characteristics, using the tools that fit this stack."*
 - *"Add an order export feature."* (in a repo with a characteristics file, Claude checks it before choosing a design)
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## Repository layout
 

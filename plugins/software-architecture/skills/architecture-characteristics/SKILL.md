@@ -1,6 +1,6 @@
 ---
 name: architecture-characteristics
-description: Identify, define, prioritize, scope and govern a system's architecture characteristics ("-ilities" such as scalability, elasticity, availability, security, deployability). Use when starting a new system or feature with structural impact, when turning requirements or business goals into non-functional drivers, when reviewing whether an existing codebase supports the qualities it needs, when writing fitness functions, or before generating code in a repo that has an architecture characteristics file. Language and framework agnostic.
+description: Identify, define, prioritize, scope and govern a system's architecture characteristics ("-ilities" such as scalability, elasticity, availability, security, deployability). Use when starting a new system or feature with structural impact, when turning requirements or business goals into non-functional drivers, when reviewing whether an existing codebase supports the qualities it needs, when writing fitness functions, or before generating code in a repo that has an architecture characteristics file. Works for backend services, mobile, desktop and web apps; language and framework agnostic.
 ---
 
 # Architecture Characteristics
@@ -32,6 +32,18 @@ Collect four kinds of input. If any is missing, ask; do not invent numbers.
 2. **Users**: how many, what kinds, where, and *how their traffic is shaped over time*.
 3. **Requirements**: the functional asks.
 4. **Additional context**: business goals, budget, deadlines, team size and skills, regulations, past incidents, company strategy (mergers, expansion, cost cutting).
+
+Before asking anything, **identify the system type**, because it changes which characteristics are likely:
+
+| System type | Characteristics that usually dominate |
+|---|---|
+| Server, web backend, distributed services | Scalability, elasticity, availability, fault tolerance, deployability |
+| Client app: mobile, desktop, browser-only, offline-first | Responsiveness, resource efficiency (memory, battery, storage, app size), on-device data durability, offline capability, portability across platforms |
+| Real-time or media (audio, video, games, trading, control) | Timing accuracy, latency, plus the rows above for where it runs |
+| Data pipeline, batch, ML training | Throughput, recoverability (restartable jobs), data integrity, cost |
+| Embedded or device firmware | Resource efficiency, robustness, safety, upgradeability |
+
+A system can be several types (a mobile app with a backend). Then each part is a candidate quantum (Step 6).
 
 Useful questions are in [references/discovery-questions.md](references/discovery-questions.md). Ask at most 5 at a time, the ones with the biggest structural consequences first.
 
@@ -84,21 +96,31 @@ Write `docs/architecture/characteristics.md` using [templates/characteristics.md
 
 ## B. Review an existing codebase
 
-1. **Find the intended characteristics**: `docs/architecture/characteristics.md`, ADRs, READMEs, SLOs, issue tracker. If none exist, say so and run Mode A in a lightweight form with the user.
-2. **Infer what the code actually supports.** Look for evidence, not intentions:
-   - Deployment units and databases (Dockerfiles, compose/Kubernetes/serverless manifests, IaC) → actual quanta.
+1. **Find the intended characteristics**: `docs/architecture/characteristics.md`, ADRs, READMEs, SLOs, issue tracker, and **specs linked from the README** (product specs, technical specs, design docs; follow the links if your tools can open them). Non-functional requirements tables and stated design principles ("nothing is lost", "works offline") are the richest source. If nothing exists, say so and run Mode A in a lightweight form with the user.
+2. **Identify the system type** (see the table in Mode A, Step 1) so you look for the right evidence.
+3. **Infer what the code actually supports.** Look for evidence, not intentions:
+   - Deployment units and databases (Dockerfiles, compose/Kubernetes/serverless manifests, IaC, app store configs) → actual quanta.
    - Communication: synchronous HTTP/gRPC chains vs queues/events; timeouts, retries, circuit breakers, idempotency.
    - Scaling: autoscaling config, statelessness, caching, connection pools.
    - Availability/recoverability: replicas, health checks, backups, migration strategy.
+   - Client apps: which thread draws and handles gestures; rendering libraries; what is cached in memory and how much; how data is persisted (atomic writes, autosave); lifecycle and interruption handling (backgrounding, calls, low memory); permissions; network use.
    - Structural: module boundaries, dependency direction, cycles, size and complexity of hot spots, test coverage and quality.
-   - Governance: existing architecture tests, perf tests, dashboards, alerts.
-3. **Compare and report** in a table: characteristic → intended target → evidence found → gap → risk (high/medium/low) → suggested fix. Typical findings:
-   - Characteristic claimed but no structural support or no measurement.
+   - Governance: existing architecture tests, perf tests and benchmarks, CI gates, dashboards, alerts.
+4. **Compare spec with code.** Where the technical spec chose a library, pattern or structure and the code uses something else, report it as **drift**, and ask whether a decision record explains it. Drift is often the most valuable finding: the spec's reasoning for a characteristic may no longer hold.
+5. **Classify each characteristic** with one status:
+   - **Supported**: structure exists and a fitness function or measurement shows it holds.
+   - **Unverified**: structure looks right but nothing has measured it yet (common for timing, latency and performance on real devices). Not the same as a gap: the fix is a measurement, not a redesign.
+   - **Gap**: no structural support, or the code works against it.
+   - **Drift**: the code departs from what the spec planned for it.
+   - **Over-built**: structure for a characteristic nobody needs (e.g. microservices for a 3-person internal tool).
+6. **Report** in a table: characteristic → target → evidence found → status → risk (high/medium/low) → smallest fix. Then list the **existing guards**: fitness functions already in place (architecture tests, i18n key tests, CI gates, benchmarks). They show what is protected and where protection is missing. Other typical findings:
    - Synchronous call chain between parts with very different scale or availability needs.
-   - Structure built for characteristics nobody needs (over-engineering; e.g. microservices for a 3-person internal tool).
-   - Missing implicit characteristic for the domain (no burst handling for a ticketing system).
+   - Missing implicit characteristic for the domain (no burst handling for a ticketing system; no memory budget for a media app on older phones).
+   - A requirement with no code at all (check the non-functional list, not only features).
    - Important characteristic with no fitness function.
-4. Recommend the **smallest** changes that close the high-risk gaps; propose fitness functions first, restructuring second.
+7. Recommend the **smallest** changes that close the high-risk items: measurements for *Unverified*, fitness functions for unguarded characteristics, a decision record for *Drift*, restructuring last.
+
+Review mode is read-only: do not write files into the reviewed repository unless the user asks. Offer the characteristics document as an output instead.
 
 ---
 

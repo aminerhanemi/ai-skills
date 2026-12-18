@@ -19,6 +19,15 @@ Ask the questions whose answers would change the structure most. Never invent th
 - Will the system need variants per customer, region or partner?
 - Will other systems or companies integrate with it (now or after acquisitions)?
 
+## Client apps (mobile, desktop, browser, offline-first)
+- What is the oldest or weakest device it must run well on? How much memory does it have?
+- What must feel instant or smooth (scrolling, drawing, gestures, startup)? Any frame-rate target?
+- What happens if the OS kills the app, a call comes in, or the disk is full in the middle of the user's work?
+- Must it work offline? Partly or fully? Is there ever a server or sync?
+- How large can one user's content get (files, minutes of media, items)? Where is it stored?
+- Which platforms and OS versions? Must they behave identically?
+- Does anything depend on precise timing (media sync, real-time input)? How precise, in ms?
+
 ## Data and compliance
 - What sensitive data is handled (payments, health, personal data)? Is any processing done by a third party?
 - Which regulations apply? Are there data residency rules?

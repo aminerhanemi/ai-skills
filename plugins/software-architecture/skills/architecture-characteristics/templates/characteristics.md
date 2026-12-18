@@ -1,6 +1,7 @@
 # Architecture characteristics: <system name>
 
 Status: draft | agreed  ·  Last reviewed: <date>  ·  Owners: <names>
+System type: <server / client app / real-time / pipeline / embedded>  ·  Sources: <specs, docs, commit reviewed>
 
 ## Top 3 (unordered)
 1. <characteristic>: <one-line reason linked to a requirement or context>
@@ -16,10 +17,13 @@ Status: draft | agreed  ·  Last reviewed: <date>  ·  Owners: <names>
 If the system is a single deployable unit with one database, write "Single quantum" and skip the table.
 
 ## Characteristics
-| Characteristic | Source (explicit / business / implicit) | Triggered by | Definition for this system | Measure | Target | Fitness function |
-|---|---|---|---|---|---|---|
-| Elasticity | implicit | "Orders peak at lunchtime" | Handles sudden load spikes without errors | Error rate & p95 latency during 10× burst | < 1% errors, p95 < 800 ms | Weekly burst test in k6 |
-| ... | | | | | | `TBD` |
+| Characteristic | Source (explicit / business / implicit) | Triggered by | Definition for this system | Measure | Target | Fitness function | Status |
+|---|---|---|---|---|---|---|---|
+| Elasticity | implicit | "Orders peak at lunchtime" | Handles sudden load spikes without errors | Error rate & p95 latency during 10× burst | < 1% errors, p95 < 800 ms | Weekly burst test in k6 | Unverified |
+| ... | | | | | | `TBD` | Supported / Unverified / Gap / Drift |
+
+## Existing guards
+- <fitness functions already in place: CI gates, architecture tests, i18n key tests, benchmarks>
 
 ## Considered and not chosen
 | Candidate | Why not an architecture characteristic |

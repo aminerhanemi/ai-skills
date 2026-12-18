@@ -21,6 +21,21 @@ A shared vocabulary. No industry-wide standard exists, so treat these as default
 - *Availability vs reliability*: "can I reach it?" vs "does it keep working correctly while I use it?". A system can be reachable but drop half of its transactions.
 - *Fault tolerance vs recoverability*: keep running through failure vs come back after it.
 
+## Client apps and real-time (mobile, desktop, browser, offline-first, media)
+
+Server-side terms (scalability, availability) often don't apply to an app running on one device. These usually matter instead.
+
+| Characteristic | Meaning | Typical measures | Structure it tends to drive |
+|---|---|---|---|
+| Responsiveness | The UI reacts at once and never stutters | Frame rate while scrolling/animating (e.g. 60 fps, dropped-frame bursts), input-to-response latency, startup time | Drawing and gestures off the main JS/UI-logic thread (native or GPU rendering), virtualized lists, precomputed summaries instead of raw data |
+| Resource efficiency | Fits the device's memory, battery, CPU, storage and download size | Peak memory on a low-end target device, battery drain per hour, app size, storage per unit of content | Streaming instead of loading whole files, caches with limits, compressed formats, work moved to native code |
+| On-device data durability | User data survives crashes, kills, full disks and interruptions | Data lost in kill/interrupt tests, half-written files | Atomic writes (temp file then rename), autosave, write-ahead or append-only files, recovery on launch |
+| Offline capability | Works without a network | Features available offline; behavior when the network returns | Local-first storage, sync queues, conflict handling |
+| Timing accuracy | Events happen, or are recorded, at the right instant | Offset or jitter in ms against a reference (e.g. audio sync within 10 ms) | One shared clock, scheduling ahead, latency compensation, measurement and calibration |
+| Platform portability | One product behaves the same on several OSes or devices | Features that pass on each platform | Shared core with thin platform adapters, cross-platform frameworks, native modules behind interfaces |
+
+**Confusable:** *responsiveness vs performance*: performance is how fast work completes; responsiveness is whether the user ever waits on or sees a stutter. Heavy work can be slow but still responsive if it runs off the UI thread with progress.
+
 ## Structural
 
 | Characteristic | Meaning | Typical measures | Structure it tends to drive |
